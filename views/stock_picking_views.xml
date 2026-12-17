@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_wms_dock" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.wms.dock</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- Botones de control de patio en la cabecera -->
+            <xpath expr="//header" position="inside">
+                <button name="action_register_yard_arrival"
+                        string="Llegada a Patio"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="yard_arrival_time or state in ('done', 'cancel')"/>
+                <button name="action_start_dock_operation"
+                        string="Iniciar en Andén"
+                        type="object"
+                        class="btn-primary"
+                        invisible="unload_start_time or state in ('done', 'cancel')"/>
+                <button name="action_end_dock_operation"
+                        string="Finalizar Andén"
+                        type="object"
+                        class="btn-success"
+                        invisible="not unload_start_time or unload_end_time"/>
+            </xpath>
+
+            <!-- Pestaña de Control de Andén y Transporte -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Control de Andén y Patio" name="dock_management">
+                    <group>
+                        <group string="Asignación de Muelle y Transporte">
+                            <field name="dock_id"/>
+                            <field name="dock_appointment_date"/>
+                            <field name="driver_name"/>
+                            <field name="vehicle_plate"/>
+                        </group>
+                        <group string="Tiempos Operativos (KPI)">
+                            <field name="yard_arrival_time"/>
+                            <field name="unload_start_time"/>
+                            <field name="unload_end_time"/>
+                            <field name="operation_duration_minutes"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista de Andenes (Odoo 19 usa <list>) -->
+    <record id="view_wms_dock_list" model="ir.ui.view">
+        <field name="name">wms.dock.list</field>
+        <field name="model">wms.dock</field>
+        <field name="arch" type="xml">
+            <list string="Andenes del CEDIS" decoration-success="state == 'available'" decoration-warning="state == 'occupied'" decoration-danger="state == 'maintenance'">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="warehouse_id"/>
+                <field name="dock_type"/>
+                <field name="state" widget="badge" decoration-success="state == 'available'" decoration-warning="state == 'occupied'" decoration-danger="state == 'maintenance'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario de Andenes -->
+    <record id="view_wms_dock_form" model="ir.ui.view">
+        <field name="name">wms.dock.form</field>
+        <field name="model">wms.dock</field>
+        <field name="arch" type="xml">
+            <form string="Configuración de Andén">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ej. Andén 01 - Recepción Secos"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="warehouse_id"/>
+                        </group>
+                        <group>
+                            <field name="dock_type"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notas Operativas">
+                            <field name="notes" placeholder="Restricciones de altura, rampas hidráulicas, horarios..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción y Menú dentro de Inventario -> Configuración -->
+    <record id="action_wms_dock" model="ir.actions.act_window">
+        <field name="name">Andenes (Muelles)</field>
+        <field name="res_model">wms.dock</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_wms_dock_config"
+              name="Andenes CEDIS"
+              parent="stock.menu_warehouse_config"
+              action="action_wms_dock"
+              sequence="5"/>
+</odoo>
