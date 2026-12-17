@@ -1,4 +1,5 @@
 # Gestión de Andenes y Control de Patio en CEDIS (Odoo 19)
+## Prácticas Odoo 19
 
 ## Caso de Negocio y Contexto Operativo
 En Centros de Distribución (CEDIS) de alto volumen, los flujos estándar de inventario en los ERP gestionan bien las transferencias de mercancía (stock.picking), pero suelen carecer de visibilidad sobre el control de patio, la programación de muelles de carga/descarga y los tiempos de atención. La llegada de camiones sin cita y la falta de registro en los tiempos de descarga generan cuellos de botella, cobros por estadía de transporte y retrasos en la recepción de inventario.
